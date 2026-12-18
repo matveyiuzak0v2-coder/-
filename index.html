@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dexi Games — Speed Drive</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10151d;color:#fff;font-family:Arial,sans-serif}
+header{height:64px;background:#090c11;display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+.logo{font-size:22px;font-weight:900}.logo span{display:inline-grid;place-items:center;background:#c00000;color:#050505;width:36px;height:36px;border-radius:10px;margin-right:8px}
+nav a{color:#fff;text-decoration:none;background:#242d3a;padding:10px 14px;border-radius:8px;font-weight:bold}
+main{max-width:1000px;margin:9vh auto;padding:24px;text-align:center}
+h1{font-size:clamp(38px,7vw,72px);margin:0 0 12px}
+p{font-size:clamp(18px,3vw,26px);color:#b7c3d3;margin:0 0 32px}
+.play{border:0;background:#00bde9;color:#04131a;padding:18px 38px;border-radius:12px;font-weight:1000;font-size:clamp(21px,3vw,30px);cursor:pointer}
+.play:hover{background:#60ddf8;transform:translateY(-2px)}
+.note{margin-top:30px;color:#8998aa;font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="logo"><span>D</span> Dexi Games</div><nav><a href="#home">Главная</a></nav></header>
+<main id="home">
+  <h1>🏎️ Speed Drive</h1>
+  <p>Твоя игра. Твой город. Твои правила.</p>
+  <button class="play" id="playButton">▶ Играть</button>
+  <div class="note">Нажми «Играть» — игра откроется в отдельной вкладке.</div>
+</main>
+<script>
+document.getElementById('playButton').addEventListener('click', function () {
+  const gameWindow = window.open('game.html', '_blank');
+  if (!gameWindow) {
+    alert('Браузер заблокировал новое окно. Разреши всплывающие окна для этого сайта и нажми «Играть» ещё раз.');
+  }
+});
+</script>
+</body>
+</html>
